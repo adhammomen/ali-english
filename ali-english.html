@@ -242,6 +242,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--mango);border-co
 @media (max-width:360px){.sgrid{grid-template-columns:repeat(3,1fr)}}
 .orline{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--mut);font-size:.85rem}.orline::before,.orline::after{content:"";flex:1;height:1px;background:#DCE5E3}
 .modal .timer>b{display:none}
+.sesh{margin:18px 4px 0;font-size:.8rem;font-weight:700;color:var(--mut)}.sesh+.sess{margin-top:4px}
 </style>
 </head>
 <body>
@@ -963,7 +964,7 @@ const L = {
   studyDayLeft: ['فاضل {m} دقيقة عشان اليوم يحسب في الـ streak', '{m} more minutes for today to count in your streak'],
   timer: ['Timer', 'Timer'], start: ['ابدأ', 'Start'], pause: ['وقّف', 'Pause'], resume: ['كمّل', 'Resume'], stopSave: ['خلّص واحفظ', 'Stop and save'], cancel: ['إلغاء', 'Cancel'],
   timerFor: ['بتذاكر إيه؟', 'What are you studying?'],
-  logTime: ['سجّل وقت', 'Log time'], orTimer: ['أو شغّل الـ timer وانت بتذاكر', 'Or run the timer while you study'], logTimeD: ['دوس على المدة، وبعدها اختار ذاكرت إيه.', 'Tap how long you studied, then pick what it was.'],
+  logTime: ['سجّل وقت', 'Log time'], loggedToday: ['الوقت اللي سجّلته', 'Time you logged'], whatStudied: ['ذاكرت إيه؟', 'What did you study?'], otherTime: ['مدة تانية أو يوم تاني', 'Another amount or another day'], orTimer: ['أو شغّل الـ timer وانت بتذاكر', 'Or run the timer while you study'], logTimeD: ['دوس على المدة، وبعدها اختار ذاكرت إيه.', 'Tap how long you studied, then pick what it was.'],
   date: ['التاريخ', 'Date'], minutes: ['الدقايق', 'Minutes'], skill: ['المهارة', 'Skill'], note: ['ملاحظة (اختياري)', 'Note (optional)'], save: ['احفظ', 'Save'],
   tip: ['نصيحة النهارده', "Tip of the day"],
   beforeStart: ['الخطة بتبدأ {d}. فاضل {n} يوم. تقدر تذاكر من دلوقتي وتتسجل.', 'The plan starts on {d}, in {n} days. You can study now and it will be logged.'],
@@ -1361,12 +1362,12 @@ function modeSheet() {
 function addTimeSheet() {
   modal('<div class="mhead"><b>' + t('extraTime') + '</b><button class="x" data-act="mclose" aria-label="' + t('close') + '">✕</button></div><p class="hint">' + t('logTimeD') + '</p><div class="quick">' +
     [10, 15, 20, 30, 45, 60].map(m => '<button class="qb" data-act="quick" data-m="' + m + '">+' + num(m) + ' ' + t('min') + '</button>').join('') + '</div>' +
-    '<button class="btn ghost wide" data-act="logtime">' + ICON.pen + t('logTime') + '</button>' + (S.timer ? '' : '<p class="orline"><span>' + t('orTimer') + '</span></p>' + timerCard()));
+    '<button class="btn ghost wide" data-act="logtime">' + ICON.pen + t('otherTime') + '</button>' + (S.timer ? '' : '<p class="orline"><span>' + t('orTimer') + '</span></p>' + timerCard()));
 }
 function recentSessions(st, date) {
   const list = st.sessions.filter(x => x.date === date && x.src !== 'task');
   if (!list.length) return '';
-  return '<ul class="sess">' + list.map(x => '<li><span>' + SKILLS[x.skill].icon + ' ' + fmtMin(x.min) + (x.note ? ' · ' + esc(x.note) : '') + '</span>' + (VS ? '' : '<button class="x" data-act="delsess" data-id="' + x.id + '" aria-label="' + t('del') + '">✕</button>') + '</li>').join('') + '</ul>';
+  return '<p class="sesh">' + t('loggedToday') + '</p><ul class="sess">' + list.map(x => '<li><span>' + SKILLS[x.skill].icon + ' ' + fmtMin(x.min) + (x.note ? ' · ' + esc(x.note) : '') + '</span>' + (VS ? '' : '<button class="x" data-act="delsess" data-id="' + x.id + '" aria-label="' + t('del') + '">✕</button>') + '</li>').join('') + '</ul>';
 }
 
 /* ---------- Timer ---------- */
@@ -1761,7 +1762,7 @@ function settingsHtml() {
 /* ---------- Setup ---------- */
 function viewSetup() {
   return '<div class="setup"><div class="logo" aria-hidden="true">🇬🇧</div><h1>' + t('setupTitle') + '</h1><p class="lead">' + t('setupIntro') + '</p>' +
-    '<div class="note">📁 ' + t('renameNote') + ' <button class="link" data-act="guide" data-id="g_open">' + t('helpOpen') + '</button></div>' +
+    (/^https?:/.test(location.protocol) ? '' : '<div class="note">📁 ' + t('renameNote') + ' <button class="link" data-act="guide" data-id="g_open">' + t('helpOpen') + '</button></div>') +
     '<div class="form card">' +
     '<label class="lbl">' + t('setupLang') + '</label><div class="seg"><button class="' + (lang === 'ar' ? 'on' : '') + '" data-act="setlang" data-l="ar">مصري + English</button><button class="' + (lang === 'en' ? 'on' : '') + '" data-act="setlang" data-l="en">English</button></div>' +
     '<label class="lbl" for="s_name">' + t('setupName') + '</label><input id="s_name" value="' + esc(S.profile.name || 'Ali') + '">' +
@@ -1810,7 +1811,7 @@ function logTimeModal(preset) {
   });
 }
 function quickModal(m) {
-  modal('<div class="mhead"><b>+' + num(m) + ' ' + t('min') + '</b><button class="x" data-act="mclose">✕</button></div><label class="lbl">' + t('skill') + '</label><div class="skgrid">' +
+  modal('<div class="mhead"><b>+' + num(m) + ' ' + t('min') + '</b><button class="x" data-act="mclose">✕</button></div><label class="lbl">' + t('whatStudied') + '</label><div class="skgrid">' +
     Object.keys(SKILLS).map(k => '<button class="skb" data-qsk="' + k + '" style="--c:' + SKILLS[k].color + '"><span>' + SKILLS[k].icon + '</span>' + esc(tr(SKILLS[k])) + '</button>').join('') + '</div>', r => {
     r.addEventListener('click', e => { const b = e.target.closest('[data-qsk]'); if (!b) return; addSession(today(), m, b.dataset.qsk, '', 'quick'); closeModal(); checkRewards(); render(); });
   });
