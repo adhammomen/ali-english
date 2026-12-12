@@ -243,6 +243,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--mango);border-co
 .orline{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--mut);font-size:.85rem}.orline::before,.orline::after{content:"";flex:1;height:1px;background:#DCE5E3}
 .modal .timer>b{display:none}
 .sesh{margin:18px 4px 0;font-size:.8rem;font-weight:700;color:var(--mut)}.sesh+.sess{margin-top:4px}
+
+.donebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--nile-t);color:var(--nile2);font-weight:700}
+.donebar span{display:flex;align-items:center;gap:8px}.donebar svg{width:20px;height:20px}
+.donebar .link{font-weight:700;color:var(--mut);text-decoration:underline;padding:6px 2px}
+.sess li b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -278,7 +283,7 @@ const PHASES = [
    words: '100–150',
    speak: {ar: 'voice notes و chat كتابة', en: 'voice notes and text chats'},
    pod: 'British Council',
-   goal: {ar: 'ولا يوم فاضي، و Dictation فوق 80% في مستوى A2', en: 'No empty days, and dictation above 80% at A2'}},
+   goal: {ar: 'ولا يوم فاضي، و Dictation فوق 80% في دروس الـ Beginner', en: 'No empty days, and dictation above 80% on the beginner lessons'}},
   {n: 2, weeks: [5, 8], color: '#2B8A80',
    name: {ar: 'المرحلة 2: البناء (Build)', en: 'Phase 2: Build'},
    clip: {ar: 'محادثات A2 وقصص A2 أطول', en: 'A2 conversations and longer A2 stories'},
@@ -410,10 +415,10 @@ const T = {
     d: {ar: 'أهم يوم. الامتحان الكامل 90 دقيقة (Reading و Listening و Writing و Speaking). نام كويس، اقعد في مكان هادي، وخلّص كل جزء للآخر.', en: 'The big day. The full 90-minute test (Reading, Listening, Writing, Speaking). Sleep well, sit somewhere quiet, finish every part.'}},
   setup1: {sk: 'review', g: 'g_open', special: 1,
     t: {ar: 'جهّز الـ app: احفظ نسخة', en: 'Set up this app: save a copy'},
-    d: {ar: 'اقرا شرح "إزاي تفتح الـ app وتحافظ على تقدمك"، ودوس "احفظ نسخة" مرة عشان تتعود.', en: 'Read "How to open this app and keep your progress safe" and tap "Save a copy" once to practise.'}},
+    d: {ar: 'دوس "احفظ نسخة دلوقتي" تحت مرة واحدة. ده بيحفظ الـ app بتقدمك كملف على موبايلك، نسخة احتياطي.', en: 'Tap "Save a copy now" below once. It saves the app with your progress as a file on your phone, as a backup.'}},
   setup2: {sk: 'write', g: 's_wi', src: 's_wi', special: 1,
     t: {ar: 'افتح Write & Improve', en: 'Open Write & Improve'},
-    d: {ar: 'افتح الموقع وجرّب. لو عايز يحفظ كتاباتك ويوريك مستواك، اعمل profile مجاني (اختياري).', en: 'Open the site and try it. If you want it to keep your writing and show your level, make a free profile (optional).'}},
+    d: {ar: 'افتح الموقع. لما يسألك عن مستواك اختار Beginner، وجرّب أول task. لو عايز يحفظ كتاباتك، اعمل profile مجاني (اختياري).', en: 'Open the site. When it asks your level, choose Beginner, then try the first task. If you want it to keep your writing, make a free profile (optional).'}},
   setup3: {sk: 'review', g: 's_anki', src: 's_anki', special: 1,
     t: {ar: 'نزّل AnkiDroid واعمل deck', en: 'Install AnkiDroid and make a deck'},
     d: {ar: 'نزّله من Play Store (مجاني). اعمل deck اسمه "My English" وحط فيه أول 5 phrases.', en: 'Install it from the Play Store (free). Make a deck called "My English" and add your first 5 phrases.'}},
@@ -922,7 +927,7 @@ const L = {
   viewingShort: ['بتتفرج على تقدم {n} (قراءة بس)', "Viewing {n}'s progress (read-only)"],
   dayOf: ['يوم {a} من {b}', 'Day {a} of {b}'], stepOf: ['خطوة {a} من {b}', 'Step {a} of {b}'], about: ['حوالي {m} دقيقة', 'about {m} min'],
   openClip: ['افتح', 'Open'], howPics: ['إزاي؟ (بالصور)', 'How? (pictures)'], logIt: ['سجّلها هنا', 'Log it here'],
-  finished: ['خلّصت الخطوة دي', 'I finished this step'], stepDone: ['خلصت', 'Done'], undo: ['تراجع', 'undo'], markDone: ['علّم إنها خلصت', 'Mark as done'],
+  finished: ['خلّصت الخطوة دي', 'I finished this step'], stepDone: ['خلصت الخطوة دي', 'You finished this step'], undo: ['تراجع', 'Undo'], saveNow: ['احفظ نسخة دلوقتي', 'Save a copy now'], markDone: ['علّم إنها خلصت', 'Mark as done'],
   allDone: ['خلّصت خطوات النهارده 🎉', "Today's steps are done 🎉"], allDoneD: ['ذاكرت {m} النهارده. كده الـ streak بتاعك في أمان.', 'You studied {m} today. Your streak is safe.'],
   seeTomorrow: ['شوف بكره في الخطة', 'See tomorrow in the plan'], timeToday: ['وقتك النهارده', 'Your time today'],
   extraTime: ['ذاكرت حاجة تانية؟ سجّل وقتك', 'Studied something else? Log your time'],
@@ -1309,7 +1314,8 @@ function stepCard(date, x, i, n, done, ro) {
   if (help) h += '<div class="step-help">' + help + '</div>';
   if (!ro) {
     const data = ' data-act="tick" data-date="' + date + '" data-key="' + x.key + '" data-m="' + x.m + '" data-sk="' + x.sk + '"';
-    h += done ? '<button class="btn ghost wide"' + data + '>' + t('stepDone') + ' · ' + t('undo') + '</button>' : '<button class="btn big wide"' + data + '>' + ICON.check + t('finished') + '</button>';
+    if (x.base === 'setup1' && !done) h += '<button class="btn ghost wide" data-act="savecopy">' + t('saveNow') + '</button>';
+    h += done ? '<div class="donebar"><span>' + ICON.check + t('stepDone') + '</span><button class="link"' + data + '>' + t('undo') + '</button></div>' : '<button class="btn big wide"' + data + '>' + ICON.check + t('finished') + '</button>';
   }
   return h + '</section>';
 }
@@ -1367,7 +1373,7 @@ function addTimeSheet() {
 function recentSessions(st, date) {
   const list = st.sessions.filter(x => x.date === date && x.src !== 'task');
   if (!list.length) return '';
-  return '<p class="sesh">' + t('loggedToday') + '</p><ul class="sess">' + list.map(x => '<li><span>' + SKILLS[x.skill].icon + ' ' + fmtMin(x.min) + (x.note ? ' · ' + esc(x.note) : '') + '</span>' + (VS ? '' : '<button class="x" data-act="delsess" data-id="' + x.id + '" aria-label="' + t('del') + '">✕</button>') + '</li>').join('') + '</ul>';
+  return '<p class="sesh">' + t('loggedToday') + '</p><ul class="sess">' + list.map(x => '<li><span>' + SKILLS[x.skill].icon + ' ' + esc(tr(SKILLS[x.skill]).split(' (')[0]) + ' · <b>' + fmtMin(x.min) + '</b>' + (x.note ? ' · ' + esc(x.note) : '') + '</span>' + (VS ? '' : '<button class="x" data-act="delsess" data-id="' + x.id + '" aria-label="' + t('del') + '">✕</button>') + '</li>').join('') + '</ul>';
 }
 
 /* ---------- Timer ---------- */
