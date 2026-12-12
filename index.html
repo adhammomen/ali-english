@@ -1456,7 +1456,7 @@ function viewLibrary() {
   const todayU = new Set(tasksFor(st, today(), 180).map(x => x.clip && x.clip.u).filter(Boolean));
   const sec = (title, sub, arr, site, g) => '<details class="fold lib"' + (site === 'Daily Dictation' ? ' open' : '') + '><summary>' + esc(title) + ' <small>(' + num(arr.length) + ')</small></summary><div class="fold-in"><p class="hint">' + esc(sub) + ' <button class="link" data-act="guide" data-id="' + g + '">📖 ' + t('howPics') + '</button></p><ol class="liblist">' +
     arr.map(c => '<li' + (todayU.has(c.u) ? ' class="now"' : '') + '><a href="' + esc(c.u) + '" target="_blank" rel="noopener" dir="ltr">' + esc(c.n) + '</a><span>' + esc(c.lv) + (todayU.has(c.u) ? ' · ' + t('today') : '') + '</span></li>').join('') + '</ol></div></details>';
-  return '<button class="backb" data-act="tab" data-tab="guides">‹ ' + t('back') + '</button><h2 class="ptitle">🎧 ' + t('libT') + '</h2><p class="hint">' + t('libIntro') + '</p>' +
+  return '<button class="backb" data-act="tab" data-tab="guides">' + (lang === 'ar' ? '› ' : '‹ ') + t('back') + '</button><h2 class="ptitle">🎧 ' + t('libT') + '</h2><p class="hint">' + t('libIntro') + '</p>' +
     sec('Daily Dictation', t('libDD'), LIB.dd, 'Daily Dictation', 's_dd') +
     sec('British Council', t('libBC'), LIB.bc, 'British Council', 's_bc') +
     sec("VOA Let's Learn English", t('libVOA'), LIB.voa, 'VOA', 's_voa') +
@@ -1468,7 +1468,7 @@ function shotHtml(k, n, total) {
 }
 function viewGuide(id) {
   const x = G[id]; if (!x) return viewGuides();
-  let h = '<button class="backb" data-act="back">‹ ' + t('back') + '</button><section class="guide"><div class="gtitle"><span class="gi big">' + x.i + '</span><h2>' + esc(tr(x.t)) + '</h2></div>';
+  let h = '<button class="backb" data-act="back">' + (lang === 'ar' ? '› ' : '‹ ') + t('back') + '</button><section class="guide"><div class="gtitle"><span class="gi big">' + x.i + '</span><h2>' + esc(tr(x.t)) + '</h2></div>';
   if (x.why) h += '<p class="why">' + esc(tr(x.why)) + '</p>';
   if (x.url) h += '<a class="btn wide" href="' + esc(x.url) + '" target="_blank" rel="noopener">↗ ' + t('openSite') + '</a>';
   if (x.warn) h += '<div class="warnbox">⚠️ ' + esc(tr(x.warn)) + '</div>';
