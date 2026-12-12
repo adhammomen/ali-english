@@ -68,7 +68,6 @@ main .chip{margin:0 0 12px}
 .clip.site{background:var(--nile-t);color:var(--nile2)}
 .clip-play{flex:none;width:42px;height:42px;border-radius:50%;background:var(--mango);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .clip.site .clip-play{background:#fff;color:var(--nile)}
-[dir=rtl] .clip-play svg{transform:scaleX(-1)}
 .clip-t{display:flex;flex-direction:column;min-width:0;line-height:1.35}.clip-t small{opacity:.75;font-size:.8rem;font-weight:600}.clip-t b{font-size:1.02rem;text-align:start}.clip-t em{font-style:normal;font-size:.84rem;opacity:.85;margin-top:2px}
 .step-d{font-size:1rem;margin:.1em 0 .5em;color:var(--ink2)}
 .prompt{background:var(--mango-t);border-radius:14px;padding:12px 14px;margin:8px 0}.prompt small{font-weight:700;color:#6B4500}.prompt .en{font-size:1.06rem;font-weight:700;margin:.3em 0;text-align:left}.prompt .ar{margin:0;color:var(--ink2);font-size:.95rem}
@@ -192,13 +191,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--mango);border-co
 .tile.mango{background:var(--mango-t);border-color:#F2D58E}.tile.brick b{color:var(--brick)}
 .lvrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.lvrow small{color:var(--mut)}
 .bar{height:10px;background:var(--nile-t);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--nile);border-radius:99px}
-.heat{display:flex;flex-direction:column;gap:4px;align-items:center}
-.hrow{display:flex;gap:4px;align-items:center}.hw{width:18px;font-size:.7rem;color:var(--mut);text-align:right}
-.hc{display:inline-block;width:30px;height:20px;border-radius:5px;background:#E6EDEB;position:relative}
+.heat{display:flex;flex-direction:column;gap:4px}
+.hrow{display:flex;gap:5px;align-items:center}.hw{width:20px;flex:none;font-size:.72rem;color:var(--mut);text-align:center}
+.hc{display:inline-block;flex:1;min-width:0;height:22px;border-radius:6px;background:#E6EDEB;position:relative}
 .hc.l1{background:#F7DC9C}.hc.l2{background:#9CCBC4}.hc.l3{background:#3F978F}.hc.l4{background:var(--nile2)}
 .hc.zx{background:var(--brick-t)}.hc.zx::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--brick);font-weight:800}
 .hc.td{outline:2.5px solid var(--mango)}
-.hleg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:10px;font-size:.75rem;color:var(--mut)}.hleg .hc{width:16px;height:12px}
+.hleg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:10px;font-size:.75rem;color:var(--mut)}.hleg .hc{flex:none;width:16px;height:12px}
 .chartbox{margin:10px 0}
 .chart{width:100%;height:auto;display:block}.chart .ax{font-size:10px;fill:#6B817C;text-anchor:middle}.chart .ax.end{text-anchor:end}.chart .ax.mid{text-anchor:middle}.chart .gl{stroke:var(--mango);stroke-dasharray:4 3;stroke-width:1.5}
 .sk{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr auto;gap:8px;align-items:center;margin:8px 0;font-size:.88rem}
@@ -241,6 +240,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--mango);border-co
 .sgrid input{padding:8px 4px;text-align:center;min-width:0}
 .scores .muted{opacity:.45}
 @media (max-width:360px){.sgrid{grid-template-columns:repeat(3,1fr)}}
+.orline{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--mut);font-size:.85rem}.orline::before,.orline::after{content:"";flex:1;height:1px;background:#DCE5E3}
+.modal .timer>b{display:none}
 </style>
 </head>
 <body>
@@ -962,7 +963,7 @@ const L = {
   studyDayLeft: ['فاضل {m} دقيقة عشان اليوم يحسب في الـ streak', '{m} more minutes for today to count in your streak'],
   timer: ['Timer', 'Timer'], start: ['ابدأ', 'Start'], pause: ['وقّف', 'Pause'], resume: ['كمّل', 'Resume'], stopSave: ['خلّص واحفظ', 'Stop and save'], cancel: ['إلغاء', 'Cancel'],
   timerFor: ['بتذاكر إيه؟', 'What are you studying?'],
-  logTime: ['سجّل وقت', 'Log time'], logTimeD: ['ذاكرت من غير timer؟ سجّل هنا', 'Studied without the timer? Log it here'],
+  logTime: ['سجّل وقت', 'Log time'], orTimer: ['أو شغّل الـ timer وانت بتذاكر', 'Or run the timer while you study'], logTimeD: ['دوس على المدة، وبعدها اختار ذاكرت إيه.', 'Tap how long you studied, then pick what it was.'],
   date: ['التاريخ', 'Date'], minutes: ['الدقايق', 'Minutes'], skill: ['المهارة', 'Skill'], note: ['ملاحظة (اختياري)', 'Note (optional)'], save: ['احفظ', 'Save'],
   tip: ['نصيحة النهارده', "Tip of the day"],
   beforeStart: ['الخطة بتبدأ {d}. فاضل {n} يوم. تقدر تذاكر من دلوقتي وتتسجل.', 'The plan starts on {d}, in {n} days. You can study now and it will be logged.'],
@@ -989,7 +990,7 @@ const L = {
   saveCopyD: ['بيعمل ملف HTML جديد في Downloads فيه كل حاجة. لو التقدم ضاع، افتح أحدث نسخة.', 'Makes a new HTML file in Downloads with everything inside. If progress is ever lost, open the newest copy.'],
   sendCoach: ['ابعت تقدمي لـ {c}', 'Send my progress to {c}'], sendCoachD: ['صفحة تقرير تبعتها على WhatsApp. {c} يدوس عليها ويقراها على طول.', 'A report page you send on WhatsApp. {c} taps it and reads it right away.'],
   copyReport: ['انسخ تقرير الأسبوع (رسالة)', 'Copy the weekly report (message)'], copyReportD: ['رسالة جاهزة تلصقها في WhatsApp.', 'A ready message to paste into WhatsApp.'],
-  importL: ['رجّع / ادمج من ملف', 'Restore / merge from a file'], importD: ['اختار ملف تقدم (.txt أو .json) أو نسخة HTML قديمة. البيانات بتتدمج ومش بتتمسح.', 'Choose a progress file (.txt or .json) or an old HTML copy. Data is merged, nothing is deleted.'],
+  importL: ['رجّع / ادمج من ملف', 'Restore / merge from a file'], importD: ['اختار تقرير تقدم أو نسخة قديمة من الـ app. البيانات بتتدمج ومش بتتمسح.', 'Choose a progress report or an old copy of the app. Data is merged, nothing is deleted.'],
   coachView: ['شاشة المدرب: افتح تقدم {n}', "Coach screen: open {n}'s progress"], coachViewD: ['لـ {c}: افتح الملف اللي اتبعتلك وشوف التقدم من غير ما يتغير حاجة.', 'For {c}: open the file you were sent and see the progress, read-only.'],
   pasteHere: ['أو الصق محتوى الملف هنا', 'Or paste the file content here'], openIt: ['افتح', 'Open'],
   danger: ['منطقة خطر', 'Danger zone'], reset: ['امسح كل حاجة وابدأ من الأول', 'Delete everything and start over'], resetQ: ['متأكد؟ اكتب DELETE عشان تمسح كل تقدمك. خد نسخة الأول!', 'Are you sure? Type DELETE to erase all progress. Save a copy first!'],
@@ -1360,7 +1361,7 @@ function modeSheet() {
 function addTimeSheet() {
   modal('<div class="mhead"><b>' + t('extraTime') + '</b><button class="x" data-act="mclose" aria-label="' + t('close') + '">✕</button></div><p class="hint">' + t('logTimeD') + '</p><div class="quick">' +
     [10, 15, 20, 30, 45, 60].map(m => '<button class="qb" data-act="quick" data-m="' + m + '">+' + num(m) + ' ' + t('min') + '</button>').join('') + '</div>' +
-    '<button class="btn ghost wide" data-act="logtime">' + ICON.pen + t('logTime') + '</button>' + (S.timer ? '' : timerCard()));
+    '<button class="btn ghost wide" data-act="logtime">' + ICON.pen + t('logTime') + '</button>' + (S.timer ? '' : '<p class="orline"><span>' + t('orTimer') + '</span></p>' + timerCard()));
 }
 function recentSessions(st, date) {
   const list = st.sessions.filter(x => x.date === date && x.src !== 'task');
@@ -1707,7 +1708,7 @@ function viewProgress() {
   ].map(x => '<div class="tile ' + x[3] + '"><span aria-hidden="true">' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>').join('') + '</div>';
   h += '<section class="card"><div class="lvrow"><b>' + t('level') + ' ' + num(lv.i + 1) + ': ' + esc(tr(lv.a)) + '</b><small>' + num(s.xp) + ' XP' + (lv.b ? ' / ' + num(lv.b.xp) : '') + '</small></div><div class="bar"><i style="width:' + Math.round(lv.pct * 100) + '%"></i></div>' + (lv.b ? '<p class="hint">' + t('nextLevel', {n: esc(tr(lv.b))}) + '</p>' : '') + '</section>';
   /* heatmap */
-  h += '<section class="card"><h3>' + t('heat') + '</h3><div class="heat" dir="ltr">';
+  h += '<section class="card"><h3>' + t('heat') + '</h3><div class="heat">';
   for (let w = 0; w < 13; w++) { h += '<div class="hrow"><span class="hw">' + (w + 1) + '</span>'; for (let i = 0; i < 7; i++) { const d = addD(s.start, w * 7 + i), m = s.md[d] || 0; const lvl = m === 0 ? 0 : m < 20 ? 1 : m < 60 ? 2 : m < 120 ? 3 : 4; h += '<span class="hc l' + lvl + (d === td ? ' td' : '') + (d < td && !m ? ' zx' : '') + '" title="' + d + ' ' + m + '"></span>'; } h += '</div>'; }
   h += '</div><div class="hleg" dir="ltr"><span class="hc l0 zx"></span>' + t('heatLeg') + ' <span class="hc l1"></span>&lt;20 <span class="hc l2"></span>20+ <span class="hc l3"></span>60+ <span class="hc l4"></span>120+</div></section>';
   /* logs */
@@ -1737,7 +1738,7 @@ function viewProgress() {
   h += '<details class="fold"' + (VS ? ' open' : '') + '><summary>📈 ' + t('moreNums') + '</summary><div class="fold-in">' + more + '</div></details>';
   if (!VS) h += '<details class="fold"><summary>⚙️ ' + t('settingsBackup') + '</summary><div class="fold-in">' + settingsHtml() + '</div></details>';
   else h += '<button class="btn ghost wide" data-act="exitview">' + t('exitView') + '</button>';
-  h += '<p class="hint center">Ali English · v2 · ' + (storageOK ? '✓ saving' : '⚠ not saving') + '</p>';
+  h += '<p class="hint center">Ali English · v3 · ' + (storageOK ? '✓ saving' : '⚠ not saving') + '</p>';
   return h;
 }
 function settingsHtml() {
