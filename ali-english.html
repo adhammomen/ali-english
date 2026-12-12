@@ -235,6 +235,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--mango);border-co
 @media (min-width:520px){.tiles{grid-template-columns:repeat(4,1fr)}.badges{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:360px){.hc{width:26px}.step h2{font-size:1.25rem}.hero h1{font-size:1.25rem}main{padding:10px 10px 20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 12px}
+.sgrid label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sgrid small{font-size:11px;color:var(--ink);opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgrid input{padding:8px 4px;text-align:center;min-width:0}
+.scores .muted{opacity:.45}
+@media (max-width:360px){.sgrid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -257,10 +263,10 @@ const SKILLS = {
 };
 
 const SCORES = [
-  {k: 'Reading', s: 77, lv: 'C2', ar: 'Reading (قراءة)', tg: '75–80'},
-  {k: 'Listening', s: 36, lv: 'A2', ar: 'Listening (سماع)', tg: '50–55'},
-  {k: 'Speaking', s: 40, lv: 'A2', ar: 'Speaking (كلام)', tg: '50–55'},
-  {k: 'Writing', s: 16, lv: 'A0', ar: 'Writing (كتابة)', tg: '45–55'}
+  {id: 'read', k: 'Reading', ar: 'Reading (قراءة)', tg: '75–80'},
+  {id: 'listen', k: 'Listening', ar: 'Listening (سماع)', tg: '50–55'},
+  {id: 'speak', k: 'Speaking', ar: 'Speaking (كلام)', tg: '50–55'},
+  {id: 'write', k: 'Writing', ar: 'Writing (كتابة)', tg: '45–55'}
 ];
 
 const PHASES = [
@@ -556,40 +562,42 @@ const G = {
   g_how: {i: '🗺️', t: {ar: 'الـ app ده بيشتغل إزاي', en: 'How this app works'},
     why: {ar: 'كل يوم افتح "النهارده" واعمل الخطوة اللي قدامك. بس كده.', en: 'Every day open "Today" and do the step in front of you. That is all.'},
     steps: {ar: [
-      'فوق هتلاقي دواير مرقّمة: دي خطوات النهارده بالترتيب. الكارت الكبير هو الخطوة اللي عليك دلوقتي.',
-      'دوس المربع الأخضر اللي فيه ▶ عشان تفتح الـ clip أو الدرس بالظبط.',
+      'تحت المربع الأخضر هتلاقي "خطوات النهارده" بالترتيب. الخطوة اللي عليك دلوقتي مفتوحة، والباقي سطور تدوس عليها تفتحها.',
+      'دوس المربع الغامق اللي فيه ▶ عشان تفتح الـ clip أو الدرس بالظبط.',
       'اعمل اللي مكتوب في الكارت. مش فاهم؟ دوس "إزاي؟ (بالصور)".',
       'لما تخلّص دوس "خلّصت الخطوة دي". دقايقها بتتحسب لوحدها والخطوة اللي بعدها بتظهر.',
-      'تحت تقدر تختار وقتك النهارده: 20 دقيقة أو ساعة أو 3 ساعات. الخطوات بتتغير على حسبه.',
+      'في المربع الأخضر فوق دوس "خطة" عشان تختار وقتك النهارده: 20 دقيقة أو ساعة أو 3 ساعات. الخطوات بتتغير على حسبه.',
       '20 دقيقة في اليوم = يوم مذاكرة، وده اللي بيكبّر الـ streak 🔥.',
       'في "تقدمي": الـ streak والساعات والـ badges، وزرار تبعت بيه تقدمك لأدهم كل جمعة.'
     ], en: [
-      "At the top there are numbered circles: today's steps in order. The big card is the step to do now.",
-      'Tap the green box with ▶ to open the exact clip or lesson.',
+      "Under the green box you will find \"Today's steps\" in order. The step to do now is open; tap any other row to open it.",
+      'Tap the dark box with ▶ to open the exact clip or lesson.',
       'Do what the card says. Not sure how? Tap "How? (pictures)".',
       'When you finish, tap "I finished this step". Its minutes count by themselves and the next step appears.',
-      'At the bottom you can choose your time today: 20 minutes, 1 hour or 3 hours. The steps change to fit.',
+      'In the green box at the top, tap "Plan" to choose your time today: 20 minutes, 1 hour or 3 hours. The steps change to fit.',
       '20 minutes in a day = a study day, which grows your streak 🔥.',
       'In "Progress": your streak, hours and badges, and a button to send your progress to Adham every Friday.'
     ]}},
   g_scores: {i: '📊', t: {ar: 'نتيجتك والهدف', en: 'Your scores and the goal'}, scores: 1,
-    why: {ar: 'امتحان EF SET يوم 10 نوفمبر 2026: المجموع 42 (B1). الـ Reading ممتاز (C2). الـ Listening والـ Speaking A2. الـ Writing 16 غالباً عشان الإجابة كانت قصيرة أو مخلصتش، مش عشان مستواك كده.', en: 'EF SET on 10 Nov 2026: overall 42 (B1). Reading is excellent (C2). Listening and Speaking are A2. Writing 16 is most likely because the answer was short or unfinished, not your real level.'},
+    why: {ar: 'دي نتيجتك في آخر EF SET والهدف لامتحان مارس 2027. لو الـ Writing واطي جداً، غالباً عشان الإجابة كانت قصيرة أو مخلصتش، مش عشان مستواك كده.', en: 'Your last EF SET scores and the goal for the March 2027 test. If Writing is very low, it is usually because the answer was short or unfinished, not because of your level.'},
     steps: {ar: [
       'الهدف في امتحان مارس 2027: المجموع حوالي 55 (B2). لو جبت 60 أو أكتر يبقى ممتاز.',
-      'Reading: تفضل 75–80.',
-      'Listening: من 36 لـ 50–55.',
-      'Speaking: من 40 لـ 50–55.',
-      'Writing: من 16 لـ 45–55. ده أسهل جزء يطلع، بس لازم تكتب إجابة كاملة.',
+      'Reading: 75–80.',
+      'Listening: 50–55.',
+      'Speaking: 50–55.',
+      'Writing: 45–55. ده أسهل جزء يطلع، بس لازم تكتب إجابة كاملة.',
       'في النص: الـ Listening المفروض يبقى حوالي 42 في أسبوع 4، و 47 في أسبوع 8، و 52 في أسبوع 12. الـ dictation % بتاعك بيوريك ده كل خميس.',
-      'الامتحان الرسمي: EF SET بيسمح بامتحان رسمي كل 90 يوم. اللي جاي بيفتح 8 فبراير 2027، وهتعمله في آخر أسبوع 13.'
+      'الامتحان الرسمي: EF SET بيسمح بامتحان رسمي كل 90 يوم. اعمله في آخر أسبوع 13.',
+      'نتيجتك مش مكتوبة في الملف. اكتبها مرة في تقدمي ← الإعدادات، وبتفضل على موبايلك بس.'
     ], en: [
       'Goal for the March 2027 test: overall about 55 (B2). 60 or more would be excellent.',
-      'Reading: stay at 75–80.',
-      'Listening: from 36 to 50–55.',
-      'Speaking: from 40 to 50–55.',
-      'Writing: from 16 to 45–55. This is the easiest part to raise, but you must write a full answer.',
+      'Reading: 75–80.',
+      'Listening: 50–55.',
+      'Speaking: 50–55.',
+      'Writing: 45–55. This is the easiest part to raise, but you must write a full answer.',
       'Along the way: listening should be about 42 in week 4, 47 in week 8 and 52 in week 12. Your Thursday dictation score shows how you are doing.',
-      'The certified test: EF SET allows one certified test every 90 days. The next one opens on 8 Feb 2027, and you take it at the end of week 13.'
+      'The certified test: EF SET allows one certified test every 90 days. Take it at the end of week 13.',
+      'Your scores are not written into the file. Type them once in Progress → Settings, and they stay on your phone only.'
     ]}},
   m_dict: {i: '🎧', t: {ar: 'Dictation: اسمع واكتب', en: 'Dictation: listen and type'}, shots: ['dd_box', 'dd_check'],
     why: {ar: 'أسرع حاجة بتصلّح الـ Listening. بتجبرك تسمع كل كلمة، مش بس الفكرة.', en: 'The fastest way to fix listening. It makes you hear every word, not just the idea.'},
@@ -924,7 +932,7 @@ const L = {
   libBC: ['دروس سماع كاملة فيها transcript وأسئلة. يوم الحد في أسابيع 1–8.', 'Full listening lessons with a transcript and questions. Sundays in weeks 1–8.'],
   libVOA: ['فيديوهات قصة لتعلم الإنجليزي. يوم التلات (النطق) والقراءة مع الصوت.', 'Story videos for learning English. Tuesdays (pronunciation) and reading along.'],
   libLuke: ['podcast حقيقي B2. من أسبوع 9. اسمع أول 30 دقيقة بس.', 'A real B2 podcast. From week 9. Listen to the first 30 minutes only.'],
-  nowScore: ['دلوقتي', 'Now'], targetScore: ['الهدف (مارس)', 'Goal (March)'], overallT: ['المجموع', 'Overall'],
+  nowScore: ['دلوقتي', 'Now'], scoresIn: ['نتيجة آخر EF SET (لو عارفها، اختياري)', 'Your last EF SET scores (optional)'], scoresAdd: ['اكتب نتيجتك في تقدمي ← الإعدادات عشان تظهر هنا.', 'Type your scores in Progress → Settings to see them here.'], targetScore: ['الهدف (مارس)', 'Goal (March)'], overallT: ['المجموع', 'Overall'],
   nextLevel: ['الـ level الجاي: {n}', 'Next level: {n}'], moreNums: ['أرقام أكتر', 'More numbers'], settingsBackup: ['الإعدادات والـ backup', 'Settings and backup'],
   dictD: ['نسبة الـ dictation كل خميس', 'Dictation score every Thursday'], writingD: ['عدد الكلمات ومستوى Write & Improve', 'Word count and Write & Improve level'],
   recsD: ['تسجيل كل أسبوع', 'One recording a week'], errlogD: ['الأخطاء اللي بتتكرر والصح بتاعها', 'Mistakes that come back, with the right version'], efsetD: ['نتايج الامتحان التجريبي والرسمي', 'Practice and certified test results'],
@@ -962,7 +970,7 @@ const L = {
   setupTitle: ['يلا نبدأ', "Let's start"], setupName: ['اسمك', 'Your name'], setupStart: ['الخطة تبدأ يوم', 'Plan starts on'], setupGo: ['ابدأ الخطة', 'Start the plan'],
   setupLang: ['اللغة', 'Language'], setupIntro: ['ده الـ app بتاعك للإنجليزي: الخطة كلها، شرح المصادر بالصور، وبيحسب وقتك وتقدمك. شغال من غير نت.', 'This is your English app: the whole plan, picture guides for every source, and it tracks your time and progress. Works offline.'],
   phase: ['المرحلة', 'Phase'], weekGoal: ['هدف المرحلة', 'Phase goal'], thisWeek: ['الأسبوع ده', 'This week'],
-  scoresT: ['نتيجتك في EF SET (10 نوفمبر 2026)', 'Your EF SET scores (10 Nov 2026)'], overall: ['المجموع 42 (B1)', 'Overall 42 (B1)'],
+  scoresT: ['نتيجتك في EF SET والهدف', 'Your EF SET scores and goal'],
   weeklyRhythm: ['إيقاع الأسبوع', 'Weekly rhythm'], checks: ['المتابعة', 'Checks'],
   checksTxt: [['كل خميس: تسجيل "Describe your week" + نسبة الـ dictation', 'كل أسبوعين: graph مستوى Write & Improve', 'كل 4 أسابيع: EF SET practice test مجاني', 'أسبوع 13: الامتحان الرسمي، كل section للآخر', 'مهارة واقفة 4 أسابيع؟ حوّل لها 15 دقيقة زيادة كل يوم'],
               ['Every Thursday: "Describe your week" recording + dictation accuracy', 'Every 2 weeks: Write & Improve level graph', 'Every 4 weeks: free EF SET practice test', 'Week 13: the certified test, every section completely', 'A skill stuck for 4 weeks? Give it 15 more minutes a day']],
@@ -1020,7 +1028,7 @@ const fmtDate = s => { const d = pd(s); const W = WEEKDAY[d.getDay()].name; retu
 
 /* ---------- State ---------- */
 function blank() {
-  return {v: 1, app: 'ali-english', profile: {name: 'Ali', start: null, lang: 'ar', goal: 60, mode: 60, coach: 'Adham', ts: 0},
+  return {v: 1, app: 'ali-english', profile: {name: 'Ali', start: null, lang: 'ar', goal: 60, mode: 60, coach: 'Adham', base: {}, ts: 0},
     sessions: [], dict: [], writing: [], recs: [], errors: [], efset: [], backups: [], reports: [], gone: {}, badges: {}, timer: null, created: now(), updated: 0};
 }
 let S = blank(), VS = null; /* VS = coach view state */
@@ -1044,6 +1052,7 @@ function normalize(d) {
   LISTS.forEach(k => { if (!Array.isArray(o[k])) o[k] = []; o[k] = o[k].filter(x => x && typeof x.id === 'string' && (!x.date || /^\d{4}-\d\d-\d\d$/.test(x.date))); });
   o.sessions = o.sessions.filter(x => SKILLS[x.skill] && /^\d{4}-\d\d-\d\d$/.test(x.date || '')).map(x => Object.assign(x, {min: Math.max(0, Math.min(1440, +x.min || 0))}));
   if (o.profile.start && !/^\d{4}-\d\d-\d\d$/.test(o.profile.start)) o.profile.start = null;
+  { const b = o.profile.base, c = {}; if (b && typeof b === 'object') ['read', 'listen', 'speak', 'write', 'overall'].forEach(k => { const v = Math.round(+b[k]); if (v > 0 && v <= 100) c[k] = v; }); o.profile.base = c; }
   if (o.timer && !SKILLS[o.timer.skill]) o.timer = null;
   if (!o.gone || typeof o.gone !== 'object') o.gone = {};
   if (!o.badges || typeof o.badges !== 'object') o.badges = {};
@@ -1463,11 +1472,24 @@ function viewGuide(id) {
   if (id === 'g_open' && !VS) h += '<button class="btn wide" data-act="savecopy">' + t('saveCopyL') + '</button>';
   return h + '</section>';
 }
+function efLv(v) { v = +v; return !(v > 0) ? '' : v <= 30 ? 'A1' : v <= 40 ? 'A2' : v <= 50 ? 'B1' : v <= 60 ? 'B2' : v <= 70 ? 'C1' : 'C2'; }
 function scoresMini() {
+  const b = cur().profile.base || {}, cell = v => +v > 0 ? '<b>' + num(+v) + '</b> <span class="tag">' + efLv(v) + '</span>' : '<span class="muted">—</span>';
   return '<table class="scores"><thead><tr><th></th><th>' + t('nowScore') + '</th><th>' + t('targetScore') + '</th></tr></thead><tbody>' + SCORES.map(x =>
-    '<tr><td>' + esc(lang === 'ar' ? x.ar : x.k) + '</td><td><b>' + num(x.s) + '</b> <span class="tag">' + x.lv + '</span></td><td><b>' + num(x.tg) + '</b></td></tr>').join('') +
-    '<tr class="tot"><td>' + t('overallT') + '</td><td><b>' + num(42) + '</b> <span class="tag">B1</span></td><td><b>' + num('55+') + '</b> <span class="tag">B2</span></td></tr></tbody></table>';
+    '<tr><td>' + esc(lang === 'ar' ? x.ar : x.k) + '</td><td>' + cell(b[x.id]) + '</td><td><b>' + num(x.tg) + '</b></td></tr>').join('') +
+    '<tr class="tot"><td>' + t('overallT') + '</td><td>' + cell(b.overall) + '</td><td><b>' + num('55+') + '</b> <span class="tag">B2</span></td></tr></tbody></table>' +
+    (SCORES.some(x => +b[x.id] > 0) || VS ? '' : '<p class="hint">' + t('scoresAdd') + '</p>');
 }
+function scoresForm(pre) {
+  const b = S.profile.base || {};
+  return '<label class="lbl">' + t('scoresIn') + '</label><div class="sgrid">' + SCORES.concat([{id: 'overall', k: 'Overall', ar: 'المجموع'}]).map(x =>
+    '<label><small>' + esc(x.k) + '</small><input type="number" inputmode="numeric" min="0" max="100" id="' + pre + x.id + '" value="' + esc(b[x.id] || '') + '"></label>').join('') + '</div>';
+}
+function readScores(pre) {
+  const o = {}; SCORES.concat([{id: 'overall'}]).forEach(x => { const el = $('#' + pre + x.id); const v = el ? Math.round(+el.value) : 0; if (v > 0 && v <= 100) o[x.id] = v; });
+  return o;
+}
+
 
 /* Illustrated mockups */
 const nb = n => '<i class="nb">' + n + '</i>';
@@ -1610,6 +1632,7 @@ function coachReportHtml() {
     '<section class="card">' + tbl('Writing', st.writing, x => (x.words || 0) + ' words' + (x.wi ? ' · W&amp;I ' + e(x.wi) : '') + (x.topic ? ' · ' + e(x.topic) : '')) + '</section>' +
     '<section class="card"><h2>Weekly recording</h2><p class="m">Week ' + w + ': ' + (recThis ? 'done' : 'not yet') + ' · ' + st.recs.length + ' in total</p></section>' +
     '<section class="card">' + tbl('Error log', st.errors, x => '<span class="w">' + e(x.wrong || '') + '</span> → <span class="r">' + e(x.right || '') + '</span>' + (x.rule ? '<br><small class="m">' + e(x.rule) + '</small>' : '')) + '</section>' +
+    (Object.keys(st.profile.base || {}).length ? '<section class="card"><h2>Starting EF SET scores</h2><p class="m">' + [['overall', 'Overall'], ['read', 'Reading'], ['listen', 'Listening'], ['speak', 'Speaking'], ['write', 'Writing']].filter(k => st.profile.base[k[0]]).map(k => k[1] + ' ' + e(st.profile.base[k[0]])).join(' · ') + '</p></section>' : '') +
     (st.efset.length ? '<section class="card">' + tbl('EF SET', st.efset, x => (x.type === 'cert' ? 'Certified' : 'Practice') + ' · overall ' + e(x.overall || '?') + ' (R ' + e(x.read || '-') + ' L ' + e(x.listen || '-') + ' S ' + e(x.speak || '-') + ' W ' + e(x.write || '-') + ')') + '</section>' : '') +
     '<p class="foot">Made by ' + name + '’s English app. For every detail, open this file in the app: Progress → Coach screen.</p>' +
     '</main><script id="embedded" type="application/json">' + data + '<' + '/script></body></html>';
@@ -1723,7 +1746,7 @@ function settingsHtml() {
     '<label class="lbl" for="p_name">' + t('name') + '</label><input id="p_name" value="' + esc(p.name) + '">' +
     '<label class="lbl" for="p_start">' + t('startDate') + '</label><input type="date" id="p_start" value="' + esc(p.start || today()) + '">' +
     '<label class="lbl" for="p_goal">' + t('goal') + '</label><select id="p_goal">' + [20, 30, 45, 60, 90, 120, 180].map(g => '<option' + (g === +p.goal ? ' selected' : '') + ' value="' + g + '">' + num(g) + '</option>').join('') + '</select>' +
-    '<label class="lbl" for="p_coach">' + t('coachName') + '</label><input id="p_coach" value="' + c + '">' +
+    '<label class="lbl" for="p_coach">' + t('coachName') + '</label><input id="p_coach" value="' + c + '">' + scoresForm('pb_') +
     '<label class="lbl">' + t('lang') + '</label><div class="seg"><button class="' + (lang === 'ar' ? 'on' : '') + '" data-act="setlang" data-l="ar">مصري + English</button><button class="' + (lang === 'en' ? 'on' : '') + '" data-act="setlang" data-l="en">English</button></div>' +
     '<button class="btn wide" data-act="psave">' + t('save') + '</button></div>' +
     '<div class="acts">' +
@@ -1741,7 +1764,7 @@ function viewSetup() {
     '<div class="form card">' +
     '<label class="lbl">' + t('setupLang') + '</label><div class="seg"><button class="' + (lang === 'ar' ? 'on' : '') + '" data-act="setlang" data-l="ar">مصري + English</button><button class="' + (lang === 'en' ? 'on' : '') + '" data-act="setlang" data-l="en">English</button></div>' +
     '<label class="lbl" for="s_name">' + t('setupName') + '</label><input id="s_name" value="' + esc(S.profile.name || 'Ali') + '">' +
-    '<label class="lbl" for="s_start">' + t('setupStart') + '</label><input type="date" id="s_start" value="' + today() + '">' +
+    '<label class="lbl" for="s_start">' + t('setupStart') + '</label><input type="date" id="s_start" value="' + today() + '">' + scoresForm('sb_') +
     '<button class="btn wide big" data-act="setupgo">' + t('setupGo') + '</button></div>' + statusChip() +
     '<button class="link center-b" data-act="coach">👀 ' + t('coachLink') + '</button></div>';
 }
@@ -1845,10 +1868,10 @@ document.addEventListener('click', e => {
     case 'star': { const x = S.errors.find(z => z.id === d.id); if (x) { x.star = !x.star; addItem('errors', x); if (logRefresh) logRefresh(); } break; }
     case 'badge': { const b = BADGES.find(z => z.id === d.id), got = cur().badges[d.id]; modal('<div class="bigbadge' + (got ? ' on' : '') + '">' + b.i + '</div><h3 class="center">' + esc(tr(b.t)) + '</h3><p class="center">' + esc(tr(b.d)) + '</p>' + (got ? '<p class="center muted">✓ ' + fmtDate(got) + '</p>' : '<p class="center muted">🔒</p>') + '<button class="btn wide" data-act="mclose">' + t('done') + '</button>'); break; }
     case 'psave': {
-      const p = S.profile; p.name = $('#p_name').value.trim() || 'Ali'; p.start = $('#p_start').value || p.start; p.goal = +$('#p_goal').value; p.coach = $('#p_coach').value.trim() || 'Adham'; p.ts = now();
+      const p = S.profile; p.name = $('#p_name').value.trim() || 'Ali'; p.start = $('#p_start').value || p.start; p.goal = +$('#p_goal').value; p.coach = $('#p_coach').value.trim() || 'Adham'; p.base = readScores('pb_'); p.ts = now();
       persist(); toast('✓'); render(); break;
     }
-    case 'setupgo': { const p = S.profile; p.name = $('#s_name').value.trim() || 'Ali'; p.start = $('#s_start').value || today(); p.lang = lang; p.ts = now(); persist(); tab = 'today'; guideId = null; render(); break; }
+    case 'setupgo': { const p = S.profile; p.name = $('#s_name').value.trim() || 'Ali'; p.start = $('#s_start').value || today(); p.base = readScores('sb_'); p.lang = lang; p.ts = now(); persist(); tab = 'today'; guideId = null; render(); break; }
     case 'savecopy': saveCopy(); break;
     case 'sendcoach': sendCoach(); break;
     case 'report': reportModal(); break;
